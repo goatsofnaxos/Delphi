@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=rule-schema.json
+
+rule:
+  rule_alias: Standard
+  init_odor_index: 0x0010
+  sample_with_replacement: true
+  state_definitions: [
+    {name: DefaultState, odor_index: 0x0010, transitions_to:   [OdorY, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX]},
+    {name: OdorX, odor_index: 0x0002, transitions_to:   [OdorY, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX]},
+    {name: OdorY, odor_index: 0x0004, transitions_to:   [OdorY, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX, OdorX]},
+  ]
+
+# odor X: pinene
+# odor Y: linyal acetate
