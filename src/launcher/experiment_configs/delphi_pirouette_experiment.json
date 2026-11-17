@@ -8,8 +8,8 @@
       "workflow": "src/DelphiMain.0.6.0.bonsai",
       "parameters": {
         "HardwareSettings": "src/schemas/hardware-schema.0.6.0.yml",
-        "RuleSettings": "src/schemas/rule-3.yml",
-        "NextRuleSettings": "src/schemas/rule-3.yml"
+        "RuleSettings": "src/schemas/rule1_sensory_oddball.yml",
+        "NextRuleSettings": "src/schemas/rule1_sensory_oddball.yml"
       }
     },
     "Pirouette": {
