@@ -8,6 +8,8 @@ import json
 import pathlib
 from typing import List, Any
 
+import numpy as np
+
 from aind_data_schema_models.harp_types import HarpDeviceType
 from aind_data_schema_models.modalities import Modality
 from aind_data_schema_models.organizations import Organization
@@ -142,7 +144,51 @@ def parse_delphi_metadata(metadata_path: Path):
                         # store in dictionary (deduplicates automatically)
                         delphi_rules[name] = idx
 
+    if not delphi_rules:
+        delphi_rules = _generic_odors_from_valve_state(
+            pathlib.Path(metadata_path).parent / "DelphiController"
+        )
+
     return delphi_hardware, delphi_rules
+
+
+# V1 fluidics: valves 0-2 are carrier/vacuum/final; odor valves start at 3.
+_FIRST_ODOR_VALVE = 3
+_VALVE_STATE_ADDRESS = 32
+
+
+def _generic_odors_from_valve_state(delphi_controller_dir: Path) -> dict:
+    """Name each odor valve used in the session ``OdorA``, ``OdorB``, … by valve ID.
+
+    Fallback for sessions whose RuleSettings file is empty (the rule did not
+    change).  Reads the ValveState register (address 32, U16 bitmask of all
+    valves) from the DelphiController Harp ``.bin`` files and keeps every valve
+    ID at or above :data:`_FIRST_ODOR_VALVE` that was ever open.
+
+    Returns
+    -------
+    dict[str, int]
+        Generic odor name mapped to valve ID, in ascending valve order.
+    """
+    used = set()
+    for bin_file in sorted(delphi_controller_dir.glob(f"*_{_VALVE_STATE_ADDRESS}_*.bin")):
+        raw = np.fromfile(bin_file, dtype=np.uint8)
+        if raw.size < 2:
+            continue
+        stride = int(raw[1]) + 2
+        msgs = raw[: raw.size // stride * stride].reshape(-1, stride)
+        msgs = msgs[msgs[:, 2] == _VALVE_STATE_ADDRESS]
+        # Payload follows the 5-byte header and 6-byte timestamp.
+        masks = np.bitwise_or.reduce(msgs[:, 11:13].copy().view("<u2").ravel(), initial=0)
+        used |= {b for b in range(16) if int(masks) >> b & 1}
+
+    odor_valves = sorted(v for v in used if v >= _FIRST_ODOR_VALVE)
+    if odor_valves:
+        print(
+            "RuleSettings has no odors; using generic odor names for valves "
+            f"{odor_valves} from {delphi_controller_dir}"
+        )
+    return {f"Odor{chr(ord('A') + i)}": valve for i, valve in enumerate(odor_valves)}
 
 
 # -------------------------
