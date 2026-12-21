@@ -153,10 +153,31 @@ def parse_delphi_metadata(metadata_path: Path):
 def _normalize_probe_model(name: str) -> str:
     """Map probe annotation names (old and new formats) to AIND EphysProbe enum values.
 
-    Handles both the old parenthesis format (e.g. "Neuropixels 2.0 (multishank)")
-    and the new dash format (e.g. "Neuropixels 2.0 - multishank"), with
-    case-insensitive matching. Falls back to "Custom" if no match is found.
+    Handles:
+    - Short imec model codes (e.g. "NP2013", "NP1010")
+    - Old parenthesis format (e.g. "Neuropixels 2.0 (multishank)")
+    - New dash format (e.g. "Neuropixels 2.0 - multishank")
+    - Description strings (e.g. "Neuropixels 2.0 multishank probe")
+
+    Falls back to "Custom" if no match is found.
     """
+    # Short imec model codes (from probeinterface 0.3+ probe.json annotations.model_name)
+    _NP_MODEL_CODES = {
+        "NP1010": "Neuropixels 1.0",
+        "NP1015": "Neuropixels 1.0",
+        "NP1020": "Neuropixels 1.0",
+        "NP1030": "Neuropixels 1.0",
+        "NP1100": "Neuropixels UHD (Fixed)",
+        "NP1110": "Neuropixels UHD (Switchable)",
+        "NP2000": "Neuropixels 2.0 (Single Shank)",
+        "NP2010": "Neuropixels 2.0 (Single Shank)",
+        "NP2013": "Neuropixels 2.0 (Multi Shank)",
+        "NP2014": "Neuropixels 2.0 (Multi Shank)",
+        "NP2020": "Neuropixels 2.0 (Quad Base)",
+    }
+    if name.upper() in _NP_MODEL_CODES:
+        return _NP_MODEL_CODES[name.upper()]
+
     n = name.lower().replace("-", " ").replace("(", " ").replace(")", " ")
     if "2.0" in n and "multi" in n:
         return "Neuropixels 2.0 (Multi Shank)"
@@ -240,9 +261,14 @@ def create_instrument_metadata(
         with probe_json_path.open("r", encoding="utf-8") as f:
             probe_json = json.load(f)
 
-        probe_model = _normalize_probe_model(
-            probe_json["probes"][0]["annotations"]["name"]
+        probe_annotations = probe_json["probes"][0]["annotations"]
+        _probe_name = (
+            probe_annotations.get("name")
+            or probe_annotations.get("model_name")
+            or probe_annotations.get("description")
+            or "Custom"
         )
+        probe_model = _normalize_probe_model(_probe_name)
 
         # ---- HARP
         digitial_out = DAQChannel(channel_name="OUT_1", channel_type="Digital Output")
