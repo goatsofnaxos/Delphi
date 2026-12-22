@@ -1,0 +1,26 @@
+Acute Neuropixels 2.0 metadata generator
+========================================
+
+Writes subject.json, procedures.json, instrument.json and acquisition.json
+(aind-data-schema v2) for one SpikeGLX recording with odor delivery.
+
+Files
+  fink_lab_recording.py          main code (class FinkLabRecording)
+  generate_fink_lab_metadata.py  script to run; writes the JSON files
+  make_fink_lab_env.py           optional: fills a .env from recording notes and surgery forms
+  session_template.env           empty .env, with every value explained
+  test_fink_lab_recording.py     tests
+
+How it works
+  1. Reads times, probe, NI-DAQ and odor valves from the recording.
+  2. Reads everything else from the session's .env.
+  3. Lists missing required values; a file with missing values is not written.
+  4. Builds each file with aind-data-schema, which checks the format.
+
+Notes
+  - Probe positions are relative to the rostral confluence of the sinuses (RCS),
+    in millimeters: anterior +, right +, deeper +.
+  - Rig connections (which cable goes where) are listed at the top of
+    fink_lab_recording.py. Update them there if a cable is moved.
+
+See ../README.md for the commands.
